@@ -16,14 +16,21 @@ SUPABASE_KEY = (
 )
 SUPABASE_SERVICE_ROLE_KEY = os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
 
-if not SUPABASE_KEY and not SUPABASE_SERVICE_ROLE_KEY:
-    raise RuntimeError(
-        "Set SUPABASE_KEY, SUPABASE_PUBLIC_KEY, SUPABASE_ANON_KEY, or SUPABASE_SERVICE_ROLE_KEY in your environment. "
-        "If you have disabled legacy keys, use the new publishable public key and service_role key."
+# Don't raise at import time in production; instead, attempt to create the client
+# only if keys are present. If not present, keep `supabase` as None so the app
+# can start and routes can return a helpful error message instead of crashing.
+supabase = None
+if SUPABASE_KEY or SUPABASE_SERVICE_ROLE_KEY:
+    try:
+        supabase_key = SUPABASE_SERVICE_ROLE_KEY or SUPABASE_KEY
+        supabase = create_client(SUPABASE_URL, supabase_key)
+    except Exception as e:
+        app.logger.warning("Failed to create Supabase client: %s", e)
+        supabase = None
+else:
+    app.logger.warning(
+        "Supabase keys not set. Set SUPABASE_KEY, SUPABASE_PUBLIC_KEY, SUPABASE_ANON_KEY, or SUPABASE_SERVICE_ROLE_KEY."
     )
-
-supabase_key = SUPABASE_SERVICE_ROLE_KEY or SUPABASE_KEY
-supabase = create_client(SUPABASE_URL, supabase_key)
 
 # ================= HOME =================
 @app.route("/")
@@ -35,6 +42,13 @@ def home():
 def register():
 
     if request.method == "POST":
+
+        if supabase is None:
+            return (
+                "Server misconfigured: Supabase keys are not set. "
+                "Set SUPABASE_KEY or SUPABASE_SERVICE_ROLE_KEY in your environment.",
+                500,
+            )
 
         try:
             supabase.table("students").insert({
@@ -61,6 +75,13 @@ def register():
 def login():
 
     if request.method == "POST":
+
+        if supabase is None:
+            return (
+                "Server misconfigured: Supabase keys are not set. "
+                "Set SUPABASE_KEY or SUPABASE_SERVICE_ROLE_KEY in your environment.",
+                500,
+            )
 
         email = request.form["email"]
         password = request.form["password"]
@@ -104,6 +125,13 @@ def test():
     if "student" not in session:
         return redirect("/login")
 
+    if supabase is None:
+        return (
+            "Server misconfigured: Supabase keys are not set. "
+            "Set SUPABASE_KEY or SUPABASE_SERVICE_ROLE_KEY in your environment.",
+            500,
+        )
+
     mcqs = supabase.table("mcqs").select("*").execute().data
     random.shuffle(mcqs)
 
@@ -115,6 +143,13 @@ def submit_test():
 
     if "student" not in session:
         return redirect("/login")
+
+    if supabase is None:
+        return (
+            "Server misconfigured: Supabase keys are not set. "
+            "Set SUPABASE_KEY or SUPABASE_SERVICE_ROLE_KEY in your environment.",
+            500,
+        )
 
     mcqs = supabase.table("mcqs").select("*").execute().data
 
@@ -168,6 +203,13 @@ def report():
     if "student" not in session:
         return redirect("/login")
 
+    if supabase is None:
+        return (
+            "Server misconfigured: Supabase keys are not set. "
+            "Set SUPABASE_KEY or SUPABASE_SERVICE_ROLE_KEY in your environment.",
+            500,
+        )
+
     data = supabase.table("results") \
         .select("*") \
         .eq("student_name", session["student"]) \
@@ -202,6 +244,13 @@ def admin_dashboard():
     if "admin" not in session:
         return redirect("/admin-login")
 
+    if supabase is None:
+        return (
+            "Server misconfigured: Supabase keys are not set. "
+            "Set SUPABASE_KEY or SUPABASE_SERVICE_ROLE_KEY in your environment.",
+            500,
+        )
+
     mcqs = supabase.table("mcqs").select("*").execute().data
 
     return render_template("admin_dashboard.html", mcqs=mcqs)
@@ -212,6 +261,13 @@ def admin_questions():
 
     if "admin" not in session:
         return redirect("/admin-login")
+
+    if supabase is None:
+        return (
+            "Server misconfigured: Supabase keys are not set. "
+            "Set SUPABASE_KEY or SUPABASE_SERVICE_ROLE_KEY in your environment.",
+            500,
+        )
 
     mcqs = supabase.table("mcqs").select("*").execute().data
 
@@ -224,6 +280,13 @@ def admin_students():
     if "admin" not in session:
         return redirect("/admin-login")
 
+    if supabase is None:
+        return (
+            "Server misconfigured: Supabase keys are not set. "
+            "Set SUPABASE_KEY or SUPABASE_SERVICE_ROLE_KEY in your environment.",
+            500,
+        )
+
     students = supabase.table("students").select("*").execute().data
 
     return render_template("admin_students.html", students=students)
@@ -234,6 +297,13 @@ def admin_results():
 
     if "admin" not in session:
         return redirect("/admin-login")
+
+    if supabase is None:
+        return (
+            "Server misconfigured: Supabase keys are not set. "
+            "Set SUPABASE_KEY or SUPABASE_SERVICE_ROLE_KEY in your environment.",
+            500,
+        )
 
     results = supabase.table("results").select("*").execute().data
 

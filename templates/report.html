@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Result Report</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="navbar">
+            Test Report
+        </div>
+
+        <div class="content">
+            <div class="container">
+
+                <h1>Result Report</h1>
+
+                {% if results %}
+                    {% for r in results %}
+                        <div class="card">
+                            <h3>{{ r.student_name }}</h3>
+                            <p><strong>Correct Answers:</strong> {{ r.correct }}</p>
+                            <p><strong>Wrong Answers:</strong> {{ r.wrong }}</p>
+                            <p><strong>Total Questions:</strong> {{ r.total }}</p>
+                            <p><strong>Percentage:</strong> {{ "%.2f"|format(r.percent) }}%</p>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p>No reports available yet.</p>
+                {% endif %}
+
+                <a href="/dashboard" class="button-link">Back to Dashboard</a>
+
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-inner">
+                <div>Developed by <strong>Mishkat E Noor</strong> — <a href="https://github.com/mishkatenoor" target="_blank" rel="noopener noreferrer">github.com/mishkatenoor</a></div>
+                <div>at <a href="https://www.alphasolutions.software/" target="_blank" rel="noopener noreferrer">Alpha Solutions Services LLC</a></div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

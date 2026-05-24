@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Student Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="navbar">
+            Student Dashboard
+        </div>
+
+        <div class="content">
+            <div class="container">
+
+                <h1>Welcome, {{ name }}!</h1>
+
+                <p>Choose your next action below.</p>
+
+                <a href="/rules" class="button-link">View Exam Rules</a>
+                <a href="/test" class="button-link">Start Test</a>
+                <a href="/report" class="button-link">View My Report</a>
+                <a href="/logout" class="button-link">Logout</a>
+
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-inner">
+                <div>Developed by <strong>Mishkat E Noor</strong> — <a href="https://github.com/mishkatenoor" target="_blank" rel="noopener noreferrer">github.com/mishkatenoor</a></div>
+                <div>at <a href="https://www.alphasolutions.software/" target="_blank" rel="noopener noreferrer">Alpha Solutions Services LLC</a></div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

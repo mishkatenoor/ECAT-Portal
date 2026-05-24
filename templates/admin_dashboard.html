@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="navbar">
+            Admin Dashboard
+        </div>
+
+        <div class="content">
+            <div class="container">
+
+                <h1>Admin Options</h1>
+
+                <a href="/admin/questions" class="button-link">View Questions</a>
+                <a href="/admin/students" class="button-link">View Students</a>
+                <a href="/admin/results" class="button-link">View Results</a>
+                <a href="/logout" class="button-link">Logout</a>
+
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-inner">
+                <div>Developed by <strong>Mishkat E Noor</strong> — <a href="https://github.com/mishkatenoor" target="_blank" rel="noopener noreferrer">github.com/mishkatenoor</a></div>
+                <div>at <a href="https://www.alphasolutions.software/" target="_blank" rel="noopener noreferrer">Alpha Solutions Services LLC</a></div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

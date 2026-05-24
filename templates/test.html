@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ECAT Test</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="navbar">
+            ECAT Test
+        </div>
+
+        <div class="content">
+            <div class="container">
+                <h1>ECAT Test (Shuffled)</h1>
+
+                <form method="POST" action="/submit-test">
+
+                    {% for mcq in mcqs %}
+                        <div class="question-card">
+                            <p><b>{{ loop.index }}. {{ mcq.question }}</b></p>
+                            <div class="radio-group">
+                                <label><input type="radio" name="{{ mcq.id }}" value="A"> {{ mcq.option1 }}</label>
+                                <label><input type="radio" name="{{ mcq.id }}" value="B"> {{ mcq.option2 }}</label>
+                                <label><input type="radio" name="{{ mcq.id }}" value="C"> {{ mcq.option3 }}</label>
+                                <label><input type="radio" name="{{ mcq.id }}" value="D"> {{ mcq.option4 }}</label>
+                            </div>
+                        </div>
+                    {% endfor %}
+
+                    <button type="submit">Submit Test</button>
+                </form>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-inner">
+                <div>Developed by <strong>Mishkat E Noor</strong> — <a href="https://github.com/mishkatenoor" target="_blank" rel="noopener noreferrer">github.com/mishkatenoor</a></div>
+                <div>at <a href="https://www.alphasolutions.software/" target="_blank" rel="noopener noreferrer">Alpha Solutions Services LLC</a></div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

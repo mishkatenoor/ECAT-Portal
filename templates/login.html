@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="navbar">
+            Student Login
+        </div>
+
+        <div class="content">
+            <div class="container">
+
+                <h1>Login</h1>
+
+                <form method="POST">
+
+                    <input type="email" name="email" placeholder="Enter Email" required>
+
+                    <input type="password" name="password" placeholder="Enter Password" required>
+
+                    <button type="submit">Login</button>
+
+                </form>
+
+                <a class="link-btn" href="/register">
+                    Create new account
+                </a>
+
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-inner">
+                <div>Developed by <strong>Mishkat E Noor</strong> — <a href="https://github.com/mishkatenoor" target="_blank" rel="noopener noreferrer">github.com/mishkatenoor</a></div>
+                <div>at <a href="https://www.alphasolutions.software/" target="_blank" rel="noopener noreferrer">Alpha Solutions Services LLC</a></div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
